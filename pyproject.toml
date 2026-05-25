@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shopify-async-crawler"
+version = "0.1.0"
+description = "Self-healing async crawler for Shopify /products.json with pHash clustering and trend scoring"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ddoook", email = "dodo32032@gmail.com" }]
+keywords = [
+    "shopify",
+    "crawler",
+    "async",
+    "e-commerce",
+    "phash",
+    "trend",
+    "dropshipping",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9",
+    "tenacity>=8.2",
+]
+
+[project.optional-dependencies]
+phash = [
+    "Pillow>=10.0",
+    "imagehash>=4.3",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "aioresponses>=0.7",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/ddoook/shopify-async-crawler"
+Repository = "https://github.com/ddoook/shopify-async-crawler"
+"Bug Tracker" = "https://github.com/ddoook/shopify-async-crawler/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shopify_crawler"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
